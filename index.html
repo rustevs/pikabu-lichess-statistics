@@ -3724,3 +3724,20 @@ window.addEventListener('DOMContentLoaded',function(){
 </style>
 
 </body></html>
+
+<style id="fix34-mobile-blitz-rapid-column-width">
+/* FIX34: on mobile, give Blitz/Rapid point headers a little more room
+   by taking 4 percentage points from the player-name column. */
+@media (max-width:600px) {
+  #mainTable th:nth-child(2), #mainTable td:nth-child(2),
+  #fullTable th:nth-child(2), #fullTable td:nth-child(2) {
+    width:26% !important; max-width:26% !important;
+  }
+  #mainTable th:nth-child(3), #mainTable td:nth-child(3),
+  #mainTable th:nth-child(4), #mainTable td:nth-child(4),
+  #fullTable th:nth-child(3), #fullTable td:nth-child(3),
+  #fullTable th:nth-child(4), #fullTable td:nth-child(4) {
+    width:12% !important;
+  }
+}
+</style>
