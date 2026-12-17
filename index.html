@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
-<meta name="publication-version" content="17.12.2026">
+<meta name="publication-version" content="18.12.2026">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3480,6 +3480,127 @@ window.addEventListener('DOMContentLoaded',function(){
   .monthly-table th,.monthly-table td{padding:6px 5px;}
   .monthly-table th:first-child,.monthly-table td:first-child{width:30px;}
   .monthly-table th:nth-child(2),.monthly-table td:nth-child(2){width:49%;}
+}
+</style>
+
+
+<style id="monthly-tournament-mobile-desktop-fix31">
+/* FIX31: keep monthly leaderboard columns visible on mobile and widen tournament details on desktop. */
+@media (max-width: 600px) {
+  #monthlyStatsSection .monthly-stats,
+  #monthlyStatsSection .monthly-list,
+  #monthlyStatsSection .monthly-card,
+  #monthlyStatsSection .monthly-card-body,
+  #monthlyStatsSection .monthly-table-wrap {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #monthlyStatsSection .monthly-stats { padding: 8px 4px 12px !important; }
+  #monthlyStatsSection .monthly-card-body { padding: 7px 5px 9px !important; }
+  #monthlyStatsSection .monthly-table-wrap {
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: auto;
+  }
+  #monthlyStatsSection .monthly-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 11px !important;
+  }
+  #monthlyStatsSection .monthly-table th,
+  #monthlyStatsSection .monthly-table td {
+    box-sizing: border-box !important;
+    padding: 6px 3px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
+  }
+  #monthlyStatsSection .monthly-table th:first-child,
+  #monthlyStatsSection .monthly-table td:first-child { width: 8% !important; }
+  #monthlyStatsSection .monthly-table th:nth-child(2),
+  #monthlyStatsSection .monthly-table td:nth-child(2) {
+    width: 52% !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+  #monthlyStatsSection .monthly-table td:nth-child(2) .player-link {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  #monthlyStatsSection .monthly-table th:nth-child(3),
+  #monthlyStatsSection .monthly-table td:nth-child(3),
+  #monthlyStatsSection .monthly-table th:nth-child(4),
+  #monthlyStatsSection .monthly-table td:nth-child(4) {
+    width: 20% !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+
+  /* Match the "Раз лучший" header size to the other column headings. */
+  #bestTable thead th:nth-child(3) {
+    font-size: 10px !important;
+    line-height: 1.05 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Tournament detail panels: use the whole available desktop width and avoid nested clipped tables. */
+@media (min-width: 769px) {
+  #allTournamentsSection,
+  #allTournamentsSection .sec-b,
+  #allTournamentsSection .sbox,
+  #allTournamentsSection #tlist,
+  #allTournamentsSection #tlist > .titem,
+  #allTournamentsSection #tlist > .tdet {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #allTournamentsSection #tlist > .tdet.open {
+    display: block !important;
+    overflow: hidden !important;
+  }
+  #allTournamentsSection #tlist > .tdet .sw {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    box-sizing: border-box !important;
+  }
+  #allTournamentsSection #tlist > .tdet table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+  }
+  #allTournamentsSection #tlist > .tdet table th,
+  #allTournamentsSection #tlist > .tdet table td {
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  #allTournamentsSection #tlist > .tdet table th:nth-child(1),
+  #allTournamentsSection #tlist > .tdet table td:nth-child(1) { width: 8%; }
+  #allTournamentsSection #tlist > .tdet table th:nth-child(2),
+  #allTournamentsSection #tlist > .tdet table td:nth-child(2) { width: 8%; }
+  #allTournamentsSection #tlist > .tdet table th:nth-child(3),
+  #allTournamentsSection #tlist > .tdet table td:nth-child(3) { width: 34%; }
+  #allTournamentsSection #tlist > .tdet table th:nth-child(4),
+  #allTournamentsSection #tlist > .tdet table td:nth-child(4) { width: 15%; }
+  #allTournamentsSection #tlist > .tdet table th:nth-child(5),
+  #allTournamentsSection #tlist > .tdet table td:nth-child(5) { width: 15%; }
+  #allTournamentsSection #tlist > .tdet table th:nth-child(6),
+  #allTournamentsSection #tlist > .tdet table td:nth-child(6) { width: 20%; }
 }
 </style>
 
