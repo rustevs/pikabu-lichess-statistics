@@ -1599,7 +1599,7 @@ function isExcludedTournament(t){
 function filterExcluded(tournaments){return (tournaments||[]).filter(t=>!isExcludedTournament(t));}
 
 function bindSort(id){const t=document.getElementById(id);if(!t)return;t.querySelectorAll('thead th').forEach((h,i)=>h.onclick=()=>sortBy(id,i));}
-function sortBy(id,col){const t=document.getElementById(id),tb=t.querySelector('tbody');let rows=[...tb.querySelectorAll('tr')];const total=rows.find(r=>r.style.borderTop);rows=rows.filter(r=>r!==total);const key=id+'_'+col;const asc=sortState[key]==='asc';sortState[key]=asc?'desc':'asc';rows.sort((a,b)=>{const va=a.cells[col]?.textContent.trim()||'',vb=b.cells[col]?.textContent.trim()||'';const na=parseFloat(va),nb=parseFloat(vb);if(!isNaN(na)&&!isNaN(nb))return asc?na-nb:nb-na;return asc?va.localeCompare(vb):vb.localeCompare(va);});rows.forEach((r,i)=>{if(r.cells[0])r.cells[0].textContent=i+1;tb.appendChild(r);});if(total)tb.appendChild(total);t.querySelectorAll('thead th').forEach((h,i)=>h.innerHTML=h.innerHTML.replace(/ [▼▲]$/,''));t.querySelectorAll('thead th')[col].innerHTML+=' '+(asc?'▲':'▼');}
+function sortBy(id,col){const t=document.getElementById(id),tb=t.querySelector('tbody');let rows=[...tb.querySelectorAll('tr')];const total=rows.find(r=>r.style.borderTop);rows=rows.filter(r=>r!==total);const key=id+'_'+col;const asc=sortState[key]==='asc';sortState[key]=asc?'desc':'asc';rows.sort((a,b)=>{const ca=a.cells[col],cb=b.cells[col];const va=ca?.dataset?.sortValue??(ca?.textContent.trim()||''),vb=cb?.dataset?.sortValue??(cb?.textContent.trim()||'');const na=parseFloat(String(va).replace(/\s/g,'').replace(',','.')),nb=parseFloat(String(vb).replace(/\s/g,'').replace(',','.'));if(!isNaN(na)&&!isNaN(nb))return asc?na-nb:nb-na;return asc?String(va).localeCompare(String(vb)):String(vb).localeCompare(String(va));});rows.forEach((r,i)=>{if(r.cells[0])r.cells[0].textContent=i+1;tb.appendChild(r);});if(total)tb.appendChild(total);t.querySelectorAll('thead th').forEach((h,i)=>h.innerHTML=h.innerHTML.replace(/ [▼▲]$/,''));t.querySelectorAll('thead th')[col].innerHTML+=' '+(asc?'▲':'▼');}
 function switchYear(){cy=document.getElementById('yearSelect').value;renderAll();}
 function toggleSec(h){h.classList.toggle('coll');h.nextElementSibling.classList.toggle('hidden');}
 function switchTab(e,id){e.currentTarget.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));e.currentTarget.classList.add('act');e.currentTarget.parentElement.parentElement.querySelectorAll('.tc2').forEach(c=>c.classList.remove('act'));document.getElementById(id).classList.add('act');}
@@ -1801,10 +1801,22 @@ function renderPlayerTable(id,rows,total,d){
   const sumBySpeed=(r,kind,field)=>{let total=0;Object.entries(r.byControl||{}).forEach(([tc,b])=>{if(controlBucket(tc)===kind)total+=+(b[field]||0);});return total;};
   let h='<tr>'+th('#')+th('Игрок',null,'left');
   groups.forEach(g=>{const zone=g.key==='blitz'?'score-head blitz-head':'score-head rapid-head';h+=th('<span class="th-title">Турнирные очки</span><span class="th-speed">'+g.label+'</span>','Сумма турнирных очков · '+g.label,zone);});
-  h+=th('<span class="sum-title">Общие</span>','Общие турнирные очки','sum-head')+th('Турниры',null,'tours-head');
+  h+=th('<span class="sum-title">Общие</span>','Общие турнирные очки','sum-head')+
+     th('<span class="avg-title">Среднее</span>','Среднее количество турнирных очков за один турнир','avg-head')+
+     th('Турниры',null,'tours-head');
   t.querySelector('thead').innerHTML=h+'</tr>';
   const tb=t.querySelector('tbody');tb.innerHTML='';
-  rows.forEach((r,i)=>{let h='<td>'+(i+1)+'</td><td class="left">'+playerLink(r.username)+'</td>';groups.forEach(g=>{const zone=g.key==='blitz'?'blitz-cell':'rapid-cell';h+='<td class="'+zone+'">'+sumBySpeed(r,g.key,'score')+'</td>';});h+='<td class="sum-cell"><strong>'+r.score_total+'</strong></td><td class="tours-cell"><strong>'+(r.tournaments||0)+'</strong></td>';tb.appendChild(el('tr','',h));});
+  rows.forEach((r,i)=>{
+    const tournaments=+(r.tournaments||0);
+    const average=tournaments>0?(+(r.score_total||0))/tournaments:0;
+    const averageText=average.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+    let h='<td>'+(i+1)+'</td><td class="left player-name-cell">'+playerLink(r.username)+'</td>';
+    groups.forEach(g=>{const zone=g.key==='blitz'?'blitz-cell':'rapid-cell';h+='<td class="'+zone+'">'+sumBySpeed(r,g.key,'score')+'</td>';});
+    h+='<td class="sum-cell"><strong>'+(r.score_total||0)+'</strong></td>'+
+       '<td class="avg-cell" data-sort-value="'+average.toFixed(6)+'"><strong>'+averageText+'</strong></td>'+
+       '<td class="tours-cell"><strong>'+tournaments+'</strong></td>';
+    tb.appendChild(el('tr','',h));
+  });
   bindSort(id);
 }
 function renderMain(){const d=D();const rows=[...(d.mainData||[])].sort((a,b)=>(+b.score_total||0)-(+a.score_total||0)||String(a.username||'').localeCompare(String(b.username||'')));renderPlayerTable('mainTable',rows,true,d);}
@@ -3601,6 +3613,113 @@ window.addEventListener('DOMContentLoaded',function(){
   #allTournamentsSection #tlist > .tdet table td:nth-child(5) { width: 15%; }
   #allTournamentsSection #tlist > .tdet table th:nth-child(6),
   #allTournamentsSection #tlist > .tdet table td:nth-child(6) { width: 20%; }
+}
+</style>
+
+
+
+<style id="monthly-desktop-single-column-fix32">
+/* FIX32: desktop monthly leaderboard uses one full-width column.
+   This prevents CSS grid row-stretching from making closed month cards
+   as tall as a neighboring expanded month. Mobile layout stays unchanged. */
+@media (min-width: 601px) {
+  #monthlyStatsSection .monthly-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 10px !important;
+  }
+  #monthlyStatsSection .monthly-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    align-self: start !important;
+    justify-self: stretch !important;
+  }
+  #monthlyStatsSection .monthly-card-body,
+  #monthlyStatsSection .monthly-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #monthlyStatsSection .monthly-table {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+</style>
+
+
+<style id="overall-average-long-nicks-fix33">
+/* FIX33: average tournament points added to both tabs of the overall player table.
+   On phones, keep all columns visible and wrap long nicknames instead of clipping them. */
+#mainTable, #fullTable { width:100% !important; min-width:0 !important; table-layout:fixed !important; }
+#mainTable th:nth-child(1), #mainTable td:nth-child(1),
+#fullTable th:nth-child(1), #fullTable td:nth-child(1) { width:4% !important; }
+#mainTable th:nth-child(2), #mainTable td:nth-child(2),
+#fullTable th:nth-child(2), #fullTable td:nth-child(2) { width:22% !important; }
+#mainTable th:nth-child(3), #mainTable td:nth-child(3),
+#mainTable th:nth-child(4), #mainTable td:nth-child(4),
+#fullTable th:nth-child(3), #fullTable td:nth-child(3),
+#fullTable th:nth-child(4), #fullTable td:nth-child(4) { width:11% !important; }
+#mainTable th:nth-child(5), #mainTable td:nth-child(5),
+#fullTable th:nth-child(5), #fullTable td:nth-child(5) { width:15% !important; }
+#mainTable th:nth-child(6), #mainTable td:nth-child(6),
+#fullTable th:nth-child(6), #fullTable td:nth-child(6) { width:17% !important; }
+#mainTable th:nth-child(7), #mainTable td:nth-child(7),
+#fullTable th:nth-child(7), #fullTable td:nth-child(7) { width:20% !important; }
+#mainTable .avg-head, #fullTable .avg-head,
+#mainTable .avg-cell, #fullTable .avg-cell { border-left:1px solid rgba(190,150,90,.45) !important; }
+#mainTable .avg-head, #fullTable .avg-head { white-space:normal !important; }
+@media (max-width:600px) {
+  .sw:has(#mainTable), .sw:has(#fullTable) {
+    width:100% !important; max-width:100% !important;
+    overflow-x:hidden !important; overflow-y:auto !important;
+  }
+  #mainTable, #fullTable { width:100% !important; min-width:100% !important; font-size:9px !important; }
+  #mainTable th, #mainTable td, #fullTable th, #fullTable td {
+    padding:4px 1px !important; box-sizing:border-box !important;
+    white-space:normal !important; overflow:visible !important;
+  }
+  #mainTable th:nth-child(1), #mainTable td:nth-child(1),
+  #fullTable th:nth-child(1), #fullTable td:nth-child(1) { width:6% !important; }
+  #mainTable th:nth-child(2), #mainTable td:nth-child(2),
+  #fullTable th:nth-child(2), #fullTable td:nth-child(2) {
+    width:30% !important; min-width:0 !important; max-width:30% !important;
+    text-align:left !important; white-space:normal !important;
+    overflow:visible !important; text-overflow:clip !important;
+    overflow-wrap:anywhere !important; word-break:break-word !important;
+    font-size:9px !important; line-height:1.15 !important;
+  }
+  #mainTable td:nth-child(2) .player-link,
+  #fullTable td:nth-child(2) .player-link {
+    display:block !important; width:100% !important; max-width:100% !important;
+    white-space:normal !important; overflow:visible !important;
+    text-overflow:clip !important; overflow-wrap:anywhere !important;
+    word-break:break-word !important; text-align:left !important;
+    font-size:9px !important; line-height:1.15 !important; letter-spacing:-0.15px !important;
+  }
+  #mainTable th:nth-child(3), #mainTable td:nth-child(3),
+  #mainTable th:nth-child(4), #mainTable td:nth-child(4),
+  #fullTable th:nth-child(3), #fullTable td:nth-child(3),
+  #fullTable th:nth-child(4), #fullTable td:nth-child(4) { width:10% !important; }
+  #mainTable th:nth-child(5), #mainTable td:nth-child(5),
+  #fullTable th:nth-child(5), #fullTable td:nth-child(5) { width:13% !important; }
+  #mainTable th:nth-child(6), #mainTable td:nth-child(6),
+  #fullTable th:nth-child(6), #fullTable td:nth-child(6) { width:15% !important; }
+  #mainTable th:nth-child(7), #mainTable td:nth-child(7),
+  #fullTable th:nth-child(7), #fullTable td:nth-child(7) { width:16% !important; }
+  #mainTable th:nth-child(3), #mainTable th:nth-child(4),
+  #mainTable th:nth-child(5), #mainTable th:nth-child(6), #mainTable th:nth-child(7),
+  #fullTable th:nth-child(3), #fullTable th:nth-child(4),
+  #fullTable th:nth-child(5), #fullTable th:nth-child(6), #fullTable th:nth-child(7) {
+    font-size:7.5px !important; line-height:1.05 !important;
+    white-space:normal !important; overflow-wrap:normal !important;
+  }
+  #mainTable .score-head .th-title, #fullTable .score-head .th-title { display:block !important; font-size:7px !important; white-space:normal !important; }
+  #mainTable .score-head .th-speed, #fullTable .score-head .th-speed { display:block !important; margin:2px 0 0 !important; font-size:8px !important; white-space:normal !important; }
+  #mainTable .avg-title, #fullTable .avg-title { display:block; font-size:7.5px !important; line-height:1.05 !important; }
 }
 </style>
 
