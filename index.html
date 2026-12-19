@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="lichess-wing-font-ready"><head>
 <meta content="19.12.2026" name="publication-version">
-<meta content="43.21.8" name="app-version">
+<meta content="43.21.9" name="app-version">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <!-- Pikabu + Lichess favicon; versioned URLs help bypass the browser favicon cache -->
@@ -4236,7 +4236,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.8</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.9</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">19.12.2026</strong></span><!-- -->
@@ -7337,7 +7337,7 @@ async function saveWorkingHtml(){
     const meta=doc.querySelector('meta[name="publication-version"]');
     if(meta)meta.setAttribute('content',saveDate);
     const appVersion=doc.querySelector('meta[name="app-version"]');
-    if(appVersion)appVersion.setAttribute('content','43.21.8');
+    if(appVersion)appVersion.setAttribute('content','43.21.9');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='none';label.innerHTML='· Рабочая версия от <strong id="publicationVersionDate">'+saveDate+'</strong>';}
     let toolbar=doc.querySelector('.ysel');
@@ -7362,7 +7362,7 @@ async function saveWorkingHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-working-v43.21.8.html';
+    a.href=url;a.download='pikabu-lichess-working-v43.21.9.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Рабочая версия сохранена · обновлено профилей: '+assets.refreshed+' · профилей в базе: '+assets.profiles.length+' · значки и шрифт встроены');
     if(assets.notRefreshed.length)alert('Рабочая версия сохранена, но Lichess не вернул свежие данные для '+assets.notRefreshed.length+' игроков. Для них оставлены предыдущие профили. Повторите сохранение позже, чтобы проверить их ещё раз.');
@@ -7400,7 +7400,7 @@ async function saveUpdatedHtml(){
     doc.querySelectorAll('.add-tour-box,.tournament-control-section').forEach(el=>el.remove());
     const body=doc.querySelector('body');if(body)body.classList.add('publication-version');
     const meta=doc.querySelector('meta[name="publication-version"]');if(meta)meta.setAttribute('content',pubDate);
-    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.8');
+    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.9');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='inline';label.innerHTML='· Версия от <strong id="publicationVersionDate">'+pubDate+'</strong>';}
     const dataScript=[...doc.querySelectorAll('script')].find(x=>x.textContent.includes('const EMBEDDED_DATA ='));
@@ -7417,7 +7417,7 @@ async function saveUpdatedHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-publication-v43.21.8.html';
+    a.href=url;a.download='pikabu-lichess-publication-v43.21.9.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Публикационная версия сохранена · профилей: '+usernames.length+' · изображения flair и шрифт проверены · сетевых запросов нет');
   }catch(e){
@@ -9779,4 +9779,38 @@ html body .player-stats-modal .player-stats-overview-table tbody tr.row-selected
 }
 </style>
 \n
-</body></html>
+&lt;
+<style id="v43-21-9-mobile-overall-player-badge-spacing">
+@media (max-width:600px){
+  #mainTable td:nth-child(2) .player-link{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    column-gap:9px !important;
+    row-gap:0 !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-align:left !important;
+  }
+  #mainTable td:nth-child(2) .player-link-meta{
+    display:inline-flex !important;
+    align-items:center !important;
+    flex:0 0 auto !important;
+    gap:5px !important;
+  }
+  #mainTable td:nth-child(2) .player-link-name{
+    display:inline-block !important;
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+}
+</style>
+
+/body&gt;</body></html>
