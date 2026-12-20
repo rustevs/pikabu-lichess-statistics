@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="lichess-wing-font-ready"><head>
 <meta content="21.12.2026" name="publication-version">
-<meta content="43.21.29" name="app-version">
+<meta content="43.21.30" name="app-version">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <!-- Pikabu + Lichess favicon; versioned URLs help bypass the browser favicon cache -->
@@ -4323,7 +4323,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 </style>
 
 <style id="v43-21-18-mobile-player-tournaments">
-/* v43.21.29: make the player tournament spoiler match the bronze monthly spoilers. */
+/* v43.21.30: make the player tournament spoiler match the bronze monthly spoilers. */
 @media (max-width: 600px) {
   .player-stats-all-details {
     margin-top: 12px !important;
@@ -4395,7 +4395,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 
 
 <style id="v43-21-19-player-spoiler-desktop">
-/* v43.21.29: the player tournament spoiler uses the same bronze panel treatment on desktop and mobile. */
+/* v43.21.30: the player tournament spoiler uses the same bronze panel treatment on desktop and mobile. */
 .player-stats-all-details {
   margin-top: 14px !important;
   border: 1px solid rgba(177, 126, 76, .58) !important;
@@ -4569,6 +4569,40 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
   .player-stats-all-table td:nth-child(9) { width: 8% !important; }
 }
 </style>
+
+<style id="v43-21-30-mobile-player-table-fit">
+@media (max-width: 600px) {
+  .player-stats-all-wrap { overflow-x: hidden !important; width:100% !important; }
+  .player-stats-all-table {
+    width:100% !important; min-width:0 !important; table-layout:fixed !important;
+    font-size:10px !important;
+  }
+  .player-stats-all-table th,
+  .player-stats-all-table td {
+    padding:5px 2px !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:clip !important;
+    font-size:10px !important;
+    line-height:1.15 !important;
+  }
+  .player-stats-all-table th:nth-child(1),.player-stats-all-table td:nth-child(1){width:14% !important;}
+  .player-stats-all-table th:nth-child(2),.player-stats-all-table td:nth-child(2){width:8% !important;}
+  .player-stats-all-table th:nth-child(3),.player-stats-all-table td:nth-child(3){width:10% !important;}
+  .player-stats-all-table th:nth-child(4),.player-stats-all-table td:nth-child(4){width:13% !important;}
+  .player-stats-all-table th:nth-child(5),.player-stats-all-table td:nth-child(5){width:8% !important;}
+  .player-stats-all-table th:nth-child(6),.player-stats-all-table td:nth-child(6){width:13% !important;}
+  .player-stats-all-table th:nth-child(7),.player-stats-all-table td:nth-child(7){width:7% !important;}
+  .player-stats-all-table th:nth-child(8),.player-stats-all-table td:nth-child(8){width:12% !important;}
+  .player-stats-all-table th:nth-child(9),.player-stats-all-table td:nth-child(9){width:15% !important;}
+}
+@media (min-width: 601px) {
+  .player-stats-all-table th:nth-child(4),
+  .player-stats-all-table td:nth-child(4){width:14% !important;}
+  .player-stats-all-table th:nth-child(9),
+  .player-stats-all-table td:nth-child(9){width:9% !important;}
+}
+</style>
 </head>
 <body style="" class="publication-version">
 <div aria-hidden="true" class="player-stats-overlay" id="playerStatsOverlay">
@@ -4583,12 +4617,12 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.29</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.30</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
 </div>
-<div class="ysel"><!-- -->
+<div class="ysel" data-mobile-year-watch="1"><!-- -->
 <!-- -->
 <!-- -->
 <!-- -->
@@ -5879,7 +5913,20 @@ function enhanceMobileSelect(select){
   refresh();
 }
 function enhanceVisibleMobileSelects(root=document){
+  if(root.matches && root.matches('#yearSelect, #playerStatsYear')) enhanceMobileSelect(root);
   root.querySelectorAll('#yearSelect, #playerStatsYear').forEach(enhanceMobileSelect);
+}
+function watchHomeYearSelect(){
+  const target=document.querySelector('.ysel')||document.body;
+  if(!target || target.dataset.mobileYearWatch==='1')return;
+  target.dataset.mobileYearWatch='1';
+  const observer=new MutationObserver(()=>{
+    const select=target.querySelector('#yearSelect');
+    if(select)enhanceMobileSelect(select);
+  });
+  observer.observe(target,{childList:true,subtree:true});
+  const select=target.querySelector('#yearSelect');
+  if(select)enhanceMobileSelect(select);
 }
 
 let activePlayerProfileYear='';
@@ -7749,7 +7796,7 @@ async function saveWorkingHtml(){
     const meta=doc.querySelector('meta[name="publication-version"]');
     if(meta)meta.setAttribute('content',saveDate);
     const appVersion=doc.querySelector('meta[name="app-version"]');
-    if(appVersion)appVersion.setAttribute('content','43.21.29');
+    if(appVersion)appVersion.setAttribute('content','43.21.30');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='none';label.innerHTML='· Рабочая версия от <strong id="publicationVersionDate">'+saveDate+'</strong>';}
     let toolbar=doc.querySelector('.ysel');
@@ -7774,7 +7821,7 @@ async function saveWorkingHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-working-v43.21.29.html';
+    a.href=url;a.download='pikabu-lichess-working-v43.21.30.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Рабочая версия сохранена · обновлено профилей: '+assets.refreshed+' · профилей в базе: '+assets.profiles.length+' · значки и шрифт встроены');
     if(assets.notRefreshed.length)alert('Рабочая версия сохранена, но Lichess не вернул свежие данные для '+assets.notRefreshed.length+' игроков. Для них оставлены предыдущие профили. Повторите сохранение позже, чтобы проверить их ещё раз.');
@@ -7812,7 +7859,7 @@ async function saveUpdatedHtml(){
     doc.querySelectorAll('.add-tour-box,.tournament-control-section').forEach(el=>el.remove());
     const body=doc.querySelector('body');if(body)body.classList.add('publication-version');
     const meta=doc.querySelector('meta[name="publication-version"]');if(meta)meta.setAttribute('content',pubDate);
-    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.29');
+    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.30');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='inline';label.innerHTML='· Версия от <strong id="publicationVersionDate">'+pubDate+'</strong>';}
     const dataScript=[...doc.querySelectorAll('script')].find(x=>x.textContent.includes('const EMBEDDED_DATA ='));
@@ -7829,7 +7876,7 @@ async function saveUpdatedHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-publication-v43.21.29.html';
+    a.href=url;a.download='pikabu-lichess-publication-v43.21.30.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Публикационная версия сохранена · профилей: '+usernames.length+' · изображения flair и шрифт проверены · сетевых запросов нет');
   }catch(e){
@@ -10343,5 +10390,5 @@ body&gt;
 }
 </style>
 
-<script>enhanceVisibleMobileSelects();</script>
+<script>enhanceVisibleMobileSelects();watchHomeYearSelect();</script>
 </body></html>
