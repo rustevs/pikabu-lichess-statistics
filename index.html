@@ -4619,7 +4619,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.33</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.35</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
@@ -10399,18 +10399,40 @@ body&gt;
   .player-stats-all-table th:nth-child(9),.player-stats-all-table td:nth-child(9){width:11% !important;}
 }
 
-/* v43.21.34: use the native year select on phones for reliable tap-to-open behavior. */
+/* v43.21.35: use the same themed mobile dropdown for the home year
+   selector as for the player-period selector. Keep label and control on one row. */
 @media (max-width:700px){
-  .ysel .home-year-select-host{display:block!important;width:100%;}
-  .ysel .home-year-select-host #yearSelect{
-    display:block!important;width:100%;min-width:0;max-width:100%;height:44px;
-    padding:8px 12px;font-size:14px;box-sizing:border-box;
-    background:#2a180d!important;color:#f1dfc2!important;
-    border:1px solid rgba(190,145,82,.42)!important;border-radius:7px!important;
-    color-scheme:dark;
+  .ysel{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:8px!important;
+    width:100%;
   }
-  .ysel .home-year-select-host .mobile-select-trigger,
-  .ysel .home-year-select-host .mobile-select-menu{display:none!important;}
+  .ysel .home-year-select-host{
+    display:inline-block!important;
+    position:relative!important;
+    vertical-align:middle!important;
+    width:auto!important;
+  }
+  .ysel .home-year-select-host #yearSelect{display:none!important;}
+  .ysel .home-year-select-host .mobile-select-trigger{
+    display:flex!important;
+    font-size:13px!important;
+    min-width:88px!important;
+    padding:6px 9px!important;
+    gap:10px!important;
+  }
+  .ysel .home-year-select-host .mobile-select-trigger::after{font-size:15px!important;}
+  .ysel .home-year-select-host .mobile-select-menu{display:block;min-width:130px;}
+  .ysel .home-year-select-host .mobile-select-menu[hidden]{display:none!important;}
+  .ysel .home-year-select-host .mobile-select-option{
+    font-size:12px!important;
+    padding:7px 10px!important;
+    line-height:1.15!important;
+  }
 }
 </style>
 
