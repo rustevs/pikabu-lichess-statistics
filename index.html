@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="lichess-wing-font-ready"><head>
 <meta content="21.12.2026" name="publication-version">
-<meta content="43.21.37" name="app-version">
+<meta content="43.21.39" name="app-version">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <!-- Pikabu + Lichess favicon; versioned URLs help bypass the browser favicon cache -->
@@ -4647,7 +4647,16 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 .mobile-select-host{display:contents}
 .mobile-select-trigger,.mobile-select-menu{display:none}
 @media(max-width:700px){
+  /* Keep the header's stacking context above the statistics container.
+     The header uses backdrop-filter, which creates its own stacking context;
+     a large z-index on the menu alone cannot escape that context. */
+  .header{
+    position:relative !important;
+    z-index:2000 !important;
+  }
   .ysel{
+    position:relative !important;
+    z-index:2001 !important;
     display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;
     justify-content:center;gap:8px;width:100%;
   }
@@ -4665,7 +4674,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
   .mobile-select-trigger::after{content:'⌄';color:#c9a46d;font-size:15px;line-height:1;}
   .mobile-select-host.is-open .mobile-select-trigger{border-color:#d2a25b;border-bottom-left-radius:5px;border-bottom-right-radius:5px;}
   .mobile-select-menu{
-    display:block;position:absolute;z-index:10050;top:calc(100% + 5px);left:0;min-width:130px;
+    display:block;position:absolute;z-index:2002;top:calc(100% + 5px);left:0;min-width:130px;
     max-height:min(260px,55vh);overflow-y:auto;padding:5px;
     border:1px solid rgba(190,145,82,.55);border-radius:9px;
     background:linear-gradient(180deg,#352116,#21140d);color:#f1dfc2;
@@ -4710,7 +4719,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.37</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.39</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
