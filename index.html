@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="lichess-wing-font-ready"><head>
 <meta content="21.12.2026" name="publication-version">
-<meta content="43.21.39" name="app-version">
+<meta content="43.21.36" name="app-version">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <!-- Pikabu + Lichess favicon; versioned URLs help bypass the browser favicon cache -->
@@ -4605,67 +4605,23 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
   .player-stats-all-table td:nth-child(9){width:9% !important;}
 }
 </style>
-<style id="v43-21-11-mobile-main-table-columns">
-@media (max-width:600px){
-  /* A little more room for the "Максимум" heading and its values. */
-  #mainTable thead th.max-head,
-  #mainTable tbody td.max-cell{
-    width:15.5% !important;
-    min-width:52px !important;
-    padding-left:2px !important;
-    padding-right:2px !important;
-    white-space:nowrap !important;
-  }
-
-  /* Take a few pixels from Blitz and Rapid to fund the wider Maximum column. */
-  #mainTable thead th.blitz-head,
-  #mainTable tbody td.blitz-cell,
-  #mainTable thead th.rapid-head,
-  #mainTable tbody td.rapid-cell{
-    width:45px !important;
-    min-width:42px !important;
-    max-width:47px !important;
-    padding-left:1px !important;
-    padding-right:1px !important;
-  }
-
-  /* Keep "Турниры" on one line by slightly reducing its mobile type size. */
-  #mainTable thead th.tours-head,
-  #mainTable tbody td.tours-cell{
-    font-size:8px !important;
-    letter-spacing:-0.25px !important;
-    white-space:nowrap !important;
-    padding-left:1px !important;
-    padding-right:1px !important;
-  }
-  #mainTable thead th.tours-head{
-    line-height:1.05 !important;
-  }
-}
-
-/* Mobile-only themed dropdowns; desktop keeps the original native selects. */
+<style id="v43-21-40-mobile-dropdown-working">
+/* Mobile dropdowns: apply before first paint and keep the header above page content. */
 .mobile-select-host{display:contents}
 .mobile-select-trigger,.mobile-select-menu{display:none}
 @media(max-width:700px){
-  /* Keep the header's stacking context above the statistics container.
-     The header uses backdrop-filter, which creates its own stacking context;
-     a large z-index on the menu alone cannot escape that context. */
-  .header{
-    position:relative !important;
-    z-index:2000 !important;
-  }
+  .header{position:relative!important;z-index:2000!important;}
   .ysel{
-    position:relative !important;
-    z-index:2001 !important;
-    display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;
-    justify-content:center;gap:8px;width:100%;
+    position:relative!important;z-index:2001!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+    align-items:center!important;justify-content:center!important;gap:8px!important;width:100%;
   }
   .ysel .mobile-select-host,.player-stats-period-select .mobile-select-host{
-    display:inline-block;position:relative;vertical-align:middle;width:auto;
+    display:inline-block!important;position:relative!important;vertical-align:middle!important;width:auto!important;
   }
-  .ysel select,.player-stats-period-select select{display:none !important;}
+  .ysel select,.player-stats-period-select select{display:none!important;}
   .mobile-select-trigger{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    display:flex!important;align-items:center;justify-content:space-between;gap:10px;
     min-width:88px;padding:6px 9px;border:1px solid rgba(190,145,82,.48);
     border-radius:8px;background:linear-gradient(180deg,#382316,#24150e);
     color:#f1dfc2;font:inherit;font-size:13px;line-height:1.25;text-align:left;
@@ -4680,30 +4636,14 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
     background:linear-gradient(180deg,#352116,#21140d);color:#f1dfc2;
     box-shadow:0 10px 28px rgba(0,0,0,.48);
   }
-  .mobile-select-menu[hidden]{display:none !important}
+  .mobile-select-menu[hidden]{display:none!important;}
   .mobile-select-option{
     display:block;width:100%;padding:7px 10px;border:0;border-radius:6px;
-    background:transparent;color:#e9d5b5;text-align:left;font:inherit;font-size:12px;
-    line-height:1.15;cursor:pointer;
+    background:transparent;color:#e9d5b5;text-align:left;font:inherit;font-size:12px;line-height:1.15;cursor:pointer;
   }
   .mobile-select-option.selected{background:rgba(190,145,82,.22);color:#f4c878;font-weight:700;}
   .mobile-select-option:active{background:rgba(190,145,82,.30);}
-  .player-stats-period-select .mobile-select-menu{min-width:130px;}
 }
-
-@media(max-width:700px){
-  .player-stats-all-table th:nth-child(1),.player-stats-all-table td:nth-child(1){width:11% !important;}
-  .player-stats-all-table th:nth-child(2),.player-stats-all-table td:nth-child(2){width:8% !important;}
-  .player-stats-all-table th:nth-child(3),.player-stats-all-table td:nth-child(3){width:11% !important;}
-  .player-stats-all-table th:nth-child(4),.player-stats-all-table td:nth-child(4){width:10% !important;}
-  .player-stats-all-table th:nth-child(5),.player-stats-all-table td:nth-child(5){width:11% !important;}
-  .player-stats-all-table th:nth-child(6),.player-stats-all-table td:nth-child(6){width:14% !important;}
-  .player-stats-all-table th:nth-child(7),.player-stats-all-table td:nth-child(7){width:15% !important;}
-  .player-stats-all-table th:nth-child(8),.player-stats-all-table td:nth-child(8){width:9% !important;}
-  .player-stats-all-table th:nth-child(9),.player-stats-all-table td:nth-child(9){width:11% !important;}
-}
-
-
 </style>
 </head>
 <body style="" class="publication-version">
@@ -4719,7 +4659,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.39</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.40</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
@@ -5986,10 +5926,8 @@ function enhanceMobileSelect(select){
   const button=host.querySelector('.mobile-select-trigger');
   const menu=host.querySelector('.mobile-select-menu');
   if(!button||!menu)return;
-  // Do not use a serialized data-* flag as the listener guard: publication
-  // snapshots preserve attributes, but browser event listeners are not serialized.
-  // A fresh page load must bind handlers even when the HTML already contains
-  // the button and menu markup.
+  // Runtime-only guard: event listeners are not serialized into saved HTML.
+  // A fresh file load must always bind the click/change handlers again.
   if(select._mobileSelectBound){
     refresh();
     return;
@@ -7910,7 +7848,7 @@ async function saveWorkingHtml(){
     const meta=doc.querySelector('meta[name="publication-version"]');
     if(meta)meta.setAttribute('content',saveDate);
     const appVersion=doc.querySelector('meta[name="app-version"]');
-    if(appVersion)appVersion.setAttribute('content','43.21.37');
+    if(appVersion)appVersion.setAttribute('content','43.21.36');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='none';label.innerHTML='· Рабочая версия от <strong id="publicationVersionDate">'+saveDate+'</strong>';}
     let toolbar=doc.querySelector('.ysel');
@@ -7973,7 +7911,7 @@ async function saveUpdatedHtml(){
     doc.querySelectorAll('.add-tour-box,.tournament-control-section').forEach(el=>el.remove());
     const body=doc.querySelector('body');if(body)body.classList.add('publication-version');
     const meta=doc.querySelector('meta[name="publication-version"]');if(meta)meta.setAttribute('content',pubDate);
-    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.37');
+    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.36');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='inline';label.innerHTML='· Версия от <strong id="publicationVersionDate">'+pubDate+'</strong>';}
     const dataScript=[...doc.querySelectorAll('script')].find(x=>x.textContent.includes('const EMBEDDED_DATA ='));
@@ -10410,8 +10348,58 @@ html body .player-stats-modal .player-stats-overview-table tbody tr.row-selected
 }
 </style>
 
+body&gt;
 
+<style>
+@media(max-width:700px){
+  .player-stats-all-table th:nth-child(1),.player-stats-all-table td:nth-child(1){width:11% !important;}
+  .player-stats-all-table th:nth-child(2),.player-stats-all-table td:nth-child(2){width:8% !important;}
+  .player-stats-all-table th:nth-child(3),.player-stats-all-table td:nth-child(3){width:11% !important;}
+  .player-stats-all-table th:nth-child(4),.player-stats-all-table td:nth-child(4){width:10% !important;}
+  .player-stats-all-table th:nth-child(5),.player-stats-all-table td:nth-child(5){width:11% !important;}
+  .player-stats-all-table th:nth-child(6),.player-stats-all-table td:nth-child(6){width:14% !important;}
+  .player-stats-all-table th:nth-child(7),.player-stats-all-table td:nth-child(7){width:15% !important;}
+  .player-stats-all-table th:nth-child(8),.player-stats-all-table td:nth-child(8){width:9% !important;}
+  .player-stats-all-table th:nth-child(9),.player-stats-all-table td:nth-child(9){width:11% !important;}
+}
 
+/* v43.21.35: use the same themed mobile dropdown for the home year
+   selector as for the player-period selector. Keep label and control on one row. */
+@media (max-width:700px){
+  .ysel{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:8px!important;
+    width:100%;
+  }
+  .ysel .home-year-select-host{
+    display:inline-block!important;
+    position:relative!important;
+    vertical-align:middle!important;
+    width:auto!important;
+  }
+  .ysel .home-year-select-host #yearSelect{display:none!important;}
+  .ysel .home-year-select-host .mobile-select-trigger{
+    display:flex!important;
+    font-size:13px!important;
+    min-width:88px!important;
+    padding:6px 9px!important;
+    gap:10px!important;
+  }
+  .ysel .home-year-select-host .mobile-select-trigger::after{font-size:15px!important;}
+  .ysel .home-year-select-host .mobile-select-menu{display:block;min-width:130px;}
+  .ysel .home-year-select-host .mobile-select-menu[hidden]{display:none!important;}
+  .ysel .home-year-select-host .mobile-select-option{
+    font-size:12px!important;
+    padding:7px 10px!important;
+    line-height:1.15!important;
+  }
+}
+
+</style>
 
 <script>enhanceVisibleMobileSelects();</script>
 </body></html>
