@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="lichess-wing-font-ready"><head>
 <meta content="21.12.2026" name="publication-version">
-<meta content="43.21.53" name="app-version">
+<meta content="43.21.59" name="app-version">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <!-- Pikabu + Lichess favicon; versioned URLs help bypass the browser favicon cache -->
@@ -2716,6 +2716,17 @@ display:inline-flex!important;
 white-space:nowrap!important;
 vertical-align:middle;
 }
+body.publication-version #appVersionLabel{
+display:inline!important;
+margin:0!important;
+padding:0!important;
+border:0!important;
+border-radius:0!important;
+background:none!important;
+color:inherit!important;
+font:inherit!important;
+letter-spacing:normal!important;
+}
 </style>
 <style>
 .combined-visual{
@@ -4679,29 +4690,34 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 }
 </style>
 
-<style id="v43-21-55-header-club-link">
+<style id="v43-21-57-header-club-link">
 .header-club-link{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:4px;
+  flex:0 0 auto;
+  width:23px;
+  height:23px;
   margin-left:9px;
-  padding:3px 8px 4px;
-  border:1px solid var(--accent);
-  border-radius:999px;
-  color:var(--accent);
-  font-size:.48em;
+  padding:0;
+  border:1px solid rgba(206,166,99,.42);
+  border-radius:6px;
+  background:rgba(132,91,42,.24);
+  color:#e5c17f;
+  font-size:15px;
   font-weight:700;
-  line-height:1.15;
-  letter-spacing:.02em;
+  line-height:1;
   text-decoration:none;
   vertical-align:middle;
   white-space:nowrap;
-  opacity:.95;
-  transition:background .15s ease,color .15s ease,opacity .15s ease;
+  opacity:1;
+  transition:background .15s ease,color .15s ease;
 }
-.header-club-link::after{content:"↗";font-size:1.15em;font-weight:800;}
-.header-club-link:hover{background:var(--accent);color:#fff;opacity:1;text-decoration:none;}
+.header-club-link:hover{
+  background:rgba(170,122,57,.4);
+  color:#ffe0a5;
+  text-decoration:none;
+}
 </style>
 
 </head>
@@ -4717,12 +4733,12 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 </div>
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span>
-<a class="header-club-link" href="https://lichess.org/team/Gm3XMvWV" target="_blank" rel="noopener noreferrer" aria-label="Открыть официальный клуб Пикабу на Lichess">Клуб Lichess</a>
+<a class="header-club-link" href="https://lichess.org/team/Gm3XMvWV" target="_blank" rel="noopener noreferrer" aria-label="Открыть официальный клуб Пикабу на Lichess">↗</a>
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.55</span><span id="publicationVersionLabel" style="display: inline-flex; margin-left: 8px; white-space: nowrap;"> · от <strong id="publicationVersionDate">21.12.2026</strong></span></div>
-<div class="note"><span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid</div>
+<div class="note"><span class="app-version" id="appVersionLabel">Версия 43.21.59</span> <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
-<!-- -->
+<span id="publicationVersionLabel" style="display: inline-flex; margin-left: 8px; white-space: nowrap;"> · от 21.12.2026</span><!-- -->
 </div>
 <div class="ysel"><!-- -->
 <!-- -->
@@ -7901,7 +7917,7 @@ async function saveWorkingHtml(){
     const meta=doc.querySelector('meta[name="publication-version"]');
     if(meta)meta.setAttribute('content',saveDate);
     const appVersion=doc.querySelector('meta[name="app-version"]');
-    if(appVersion)appVersion.setAttribute('content','43.21.53');
+    if(appVersion)appVersion.setAttribute('content','43.21.59');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='none';label.innerHTML='· Файл от <strong id="publicationVersionDate">'+saveDate+'</strong>';}
     let toolbar=doc.querySelector('.ysel');
@@ -7926,7 +7942,7 @@ async function saveWorkingHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-working-v43.21.53.html';
+    a.href=url;a.download='pikabu-lichess-working-v43.21.59.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Рабочая версия сохранена · обновлено профилей: '+assets.refreshed+' · профилей в базе: '+assets.profiles.length+' · значки и шрифт встроены');
     if(assets.notRefreshed.length)alert('Рабочая версия сохранена, но Lichess не вернул свежие данные для '+assets.notRefreshed.length+' игроков. Для них оставлены предыдущие профили. Повторите сохранение позже, чтобы проверить их ещё раз.');
@@ -7964,9 +7980,9 @@ async function saveUpdatedHtml(){
     doc.querySelectorAll('.add-tour-box,.tournament-control-section').forEach(el=>el.remove());
     const body=doc.querySelector('body');if(body)body.classList.add('publication-version');
     const meta=doc.querySelector('meta[name="publication-version"]');if(meta)meta.setAttribute('content',pubDate);
-    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.53');
+    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.59');
     const label=doc.querySelector('#publicationVersionLabel');
-    if(label){label.style.display='inline-flex';label.style.whiteSpace='nowrap';label.innerHTML=' · от <strong id="publicationVersionDate">'+pubDate+'</strong>';const version=doc.querySelector('#appVersionLabel');if(version)version.insertAdjacentElement('afterend',label);}
+    if(label){label.style.display='inline-flex';label.style.whiteSpace='nowrap';label.innerHTML=' · от '+pubDate;}
     const dataScript=[...doc.querySelectorAll('script')].find(x=>x.textContent.includes('const EMBEDDED_DATA ='));
     if(!dataScript)throw new Error('Не найден блок EMBEDDED_DATA');
     dataScript.textContent=replaceEmbeddedPayload(dataScript.textContent,{json,metaJson,wingFontData,isDistribution:true});
@@ -7981,7 +7997,7 @@ async function saveUpdatedHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-publication-v43.21.53.html';
+    a.href=url;a.download='pikabu-lichess-publication-v43.21.59.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Публикационная версия сохранена · профилей: '+usernames.length+' · изображения flair и шрифт проверены · сетевых запросов нет');
   }catch(e){
