@@ -4659,7 +4659,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.47</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.48</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
@@ -7870,7 +7870,7 @@ async function saveWorkingHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-working-v43.21.47.html';
+    a.href=url;a.download='pikabu-lichess-working-v43.21.48.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Рабочая версия сохранена · обновлено профилей: '+assets.refreshed+' · профилей в базе: '+assets.profiles.length+' · значки и шрифт встроены');
     if(assets.notRefreshed.length)alert('Рабочая версия сохранена, но Lichess не вернул свежие данные для '+assets.notRefreshed.length+' игроков. Для них оставлены предыдущие профили. Повторите сохранение позже, чтобы проверить их ещё раз.');
@@ -7925,7 +7925,7 @@ async function saveUpdatedHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-publication-v43.21.47.html';
+    a.href=url;a.download='pikabu-lichess-publication-v43.21.48.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Публикационная версия сохранена · профилей: '+usernames.length+' · изображения flair и шрифт проверены · сетевых запросов нет');
   }catch(e){
@@ -10596,6 +10596,38 @@ body&gt;
     padding:5px 9px!important;
     min-height:29px!important;
     line-height:1.15!important;
+  }
+}
+</style>
+
+
+<style id="v43-21-48-mobile-menu-and-main-table">
+@media(max-width:700px){
+  /* Tighter year-menu rows while keeping the shared, flat menu surface. */
+  .ysel .home-year-select-host .mobile-select-option{
+    padding:2px 8px!important;
+    min-height:0!important;
+    line-height:1.05!important;
+    font-size:11.5px!important;
+  }
+}
+@media(max-width:600px){
+  /* Give the final Tournaments column enough room for the full word;
+     reclaim the width from the Player column. Apply to both main tabs. */
+  #mainTable,#fullTable{table-layout:fixed!important;width:100%!important;}
+  #mainTable th.left,#mainTable td.player-name-cell,
+  #fullTable th.left,#fullTable td.player-name-cell{
+    width:25%!important;
+    min-width:0!important;
+  }
+  #mainTable th.tours-head,#mainTable td.tours-cell,
+  #fullTable th.tours-head,#fullTable td.tours-cell{
+    width:11%!important;
+    min-width:11%!important;
+    max-width:11%!important;
+    white-space:nowrap!important;
+    padding-left:2px!important;
+    padding-right:2px!important;
   }
 }
 </style>
