@@ -4659,7 +4659,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.40</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.41</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
@@ -6045,7 +6045,7 @@ function openPlayerStats(username,resetScroll=true){
       '<thead><tr><th class="player-tournament-sort" onclick="sortPlayerTournamentTable(0)" title="Сортировать по дате">Дата</th>'+
       '<th class="player-tournament-sort" onclick="sortPlayerTournamentTable(1)" title="Сортировать по лиге">Лига</th>'+
       '<th class="player-tournament-sort" onclick="sortPlayerTournamentTable(2)" title="Сортировать по контролю">Контроль</th>'+
-      '<th class="player-tournament-sort" onclick="sortPlayerTournamentTable(3)" title="Сортировать по типу турнира">Блиц / Рапид</th>'+
+      '<th class="player-tournament-sort" onclick="sortPlayerTournamentTable(3)" title="Сортировать по типу турнира">Режим</th>'+
       '<th class="player-tournament-sort" onclick="sortPlayerTournamentTable(4)" title="Сортировать по месту">Место</th>'+
       '<th class="player-tournament-sort" onclick="sortPlayerTournamentTable(5)" title="Сортировать по позиции в команде">В команде</th>'+
       '<th class="player-tournament-sort" onclick="sortPlayerTournamentTable(6)" title="Сортировать по очкам">Очки</th>'+
@@ -10399,6 +10399,86 @@ body&gt;
   }
 }
 
+</style>
+
+
+<style id="v43-21-42-mobile-dropdown-and-player-table-fit">
+@media(max-width:700px){
+  /* Shorter year control; menu typography and spacing match the player card. */
+  .ysel .home-year-select-host .mobile-select-trigger{
+    min-height:0!important;
+    height:auto!important;
+    padding:4px 9px!important;
+    line-height:1.1!important;
+    font-size:13px!important;
+    gap:10px!important;
+  }
+  .ysel .home-year-select-host .mobile-select-trigger::after{font-size:15px!important;}
+  .ysel .home-year-select-host .mobile-select-menu{
+    min-width:130px!important;
+    padding:5px!important;
+    border-radius:9px!important;
+    background:linear-gradient(180deg,#352116,#21140d)!important;
+    box-shadow:0 10px 28px rgba(0,0,0,.48)!important;
+  }
+  .ysel .home-year-select-host .mobile-select-option{
+    padding:7px 10px!important;
+    border-radius:6px!important;
+    font-size:12px!important;
+    line-height:1.15!important;
+  }
+
+  /* Fit all nine tournament columns to the phone width; no horizontal scrolling. */
+  .player-stats-all-wrap{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:visible!important;
+    -webkit-overflow-scrolling:auto!important;
+    touch-action:pan-y!important;
+  }
+  .player-stats-all-table{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    table-layout:fixed!important;
+    border-collapse:collapse!important;
+  }
+  .player-stats-all-table th,
+  .player-stats-all-table td{
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:clip!important;
+    font-size:8px!important;
+    line-height:1.15!important;
+    padding:3px 1px!important;
+  }
+  .player-stats-all-table th{
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    word-break:keep-all!important;
+    vertical-align:middle!important;
+    font-size:7.5px!important;
+    line-height:1.1!important;
+    padding:3px 1px!important;
+  }
+  /* Percentages total 100%, keeping dates, controls and ratings visible. */
+  .player-stats-all-table th:nth-child(1),.player-stats-all-table td:nth-child(1){width:13%!important;}
+  .player-stats-all-table th:nth-child(2),.player-stats-all-table td:nth-child(2){width:7%!important;}
+  .player-stats-all-table th:nth-child(3),.player-stats-all-table td:nth-child(3){width:12%!important;}
+  .player-stats-all-table th:nth-child(4),.player-stats-all-table td:nth-child(4){width:8%!important;}
+  .player-stats-all-table th:nth-child(5),.player-stats-all-table td:nth-child(5){width:8%!important;}
+  .player-stats-all-table th:nth-child(6),.player-stats-all-table td:nth-child(6){width:12%!important;}
+  .player-stats-all-table th:nth-child(7),.player-stats-all-table td:nth-child(7){width:9%!important;}
+  .player-stats-all-table th:nth-child(8),.player-stats-all-table td:nth-child(8){width:14%!important;}
+  .player-stats-all-table th:nth-child(9),.player-stats-all-table td:nth-child(9){width:17%!important;}
+  @media(max-width:380px){
+    .player-stats-all-table th,.player-stats-all-table td{font-size:7.5px!important;padding:2px 1px!important;}
+    .player-stats-all-table th{font-size:6.5px!important;}
+  }
+}
 </style>
 
 <script>enhanceVisibleMobileSelects();</script>
