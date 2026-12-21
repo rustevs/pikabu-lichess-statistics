@@ -4659,7 +4659,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <div class="header">
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
-<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.48</span></div>
+<div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.49</span></div>
 <div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
@@ -7870,7 +7870,7 @@ async function saveWorkingHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-working-v43.21.48.html';
+    a.href=url;a.download='pikabu-lichess-working-v43.21.49.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Рабочая версия сохранена · обновлено профилей: '+assets.refreshed+' · профилей в базе: '+assets.profiles.length+' · значки и шрифт встроены');
     if(assets.notRefreshed.length)alert('Рабочая версия сохранена, но Lichess не вернул свежие данные для '+assets.notRefreshed.length+' игроков. Для них оставлены предыдущие профили. Повторите сохранение позже, чтобы проверить их ещё раз.');
@@ -7925,7 +7925,7 @@ async function saveUpdatedHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-publication-v43.21.48.html';
+    a.href=url;a.download='pikabu-lichess-publication-v43.21.49.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Публикационная версия сохранена · профилей: '+usernames.length+' · изображения flair и шрифт проверены · сетевых запросов нет');
   }catch(e){
@@ -10628,6 +10628,28 @@ body&gt;
     white-space:nowrap!important;
     padding-left:2px!important;
     padding-right:2px!important;
+  }
+}
+</style>
+
+
+<style id="v43-21-49-year-menu-compact-rows">
+@media(max-width:700px){
+  /* Explicit fixed row height: padding-only overrides were not enough
+     because button defaults/other mobile rules could keep rows tall. */
+  .ysel .home-year-select-host .mobile-select-menu .mobile-select-option{
+    display:flex!important;
+    align-items:center!important;
+    box-sizing:border-box!important;
+    height:18px!important;
+    min-height:18px!important;
+    max-height:18px!important;
+    padding:0 8px!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    line-height:18px!important;
+    font-size:11px!important;
   }
 }
 </style>
