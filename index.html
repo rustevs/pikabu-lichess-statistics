@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="lichess-wing-font-ready"><head>
 <meta content="21.12.2026" name="publication-version">
-<meta content="43.21.33" name="app-version">
+<meta content="43.21.34" name="app-version">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <!-- Pikabu + Lichess favicon; versioned URLs help bypass the browser favicon cache -->
@@ -4620,7 +4620,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <h1>Lichess — <span class="accent">Официальный клуб Пикабу</span><!-- -->
 </h1>
 <div class="sub">Командные турниры Bundesliga · Blitz + Rapid <span class="app-version" id="appVersionLabel">Версия 43.21.33</span></div>
-<div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Публикационная версия сохранена · профилей: 453 · изображения flair и шрифт проверены · сетевых запросов нет</span><!-- -->
+<div class="note">Источник: официальный клуб Пикабу на Lichess · <span id="liveStatus">Локальные данные · обновление вручную</span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px;">· Версия от <strong id="publicationVersionDate">21.12.2026</strong></span><!-- -->
 </div>
@@ -4629,7 +4629,7 @@ html.lichess-wing-font-ready .player-lichess-wings-glyph{
 <!-- -->
 <!-- -->
 <label for="yearSelect">Год:</label><!-- -->
-<span class="mobile-select-host"><select id="yearSelect" onchange="switchYear()" data-mobile-enhanced="1"><option value="2026">2026</option><option value="2025">2025</option><option value="all">Все годы (2025–2026)</option></select><button type="button" class="mobile-select-trigger" aria-haspopup="listbox" aria-expanded="false">2026</button><div class="mobile-select-menu" role="listbox" hidden=""><button type="button" class="mobile-select-option selected" role="option" aria-selected="true">2026</button><button type="button" class="mobile-select-option" role="option" aria-selected="false">2025</button><button type="button" class="mobile-select-option" role="option" aria-selected="false">Все годы (2025–2026)</button></div></span></div>
+<span class="mobile-select-host home-year-select-host"><select id="yearSelect" onchange="switchYear()" data-mobile-enhanced="1"><option value="2026">2026</option><option value="2025">2025</option><option value="all">Все годы (2025–2026)</option></select><button type="button" class="mobile-select-trigger" aria-haspopup="listbox" aria-expanded="false">2026</button><div class="mobile-select-menu" role="listbox" hidden=""><button type="button" class="mobile-select-option selected" role="option" aria-selected="true">2026</button><button type="button" class="mobile-select-option" role="option" aria-selected="false">2025</button><button type="button" class="mobile-select-option" role="option" aria-selected="false">Все годы (2025–2026)</button></div></span></div>
 </div>
 <div class="container">
 <div class="grid" id="statsGrid"><div class="card"><div class="val">151</div><div class="lbl">Турниров</div></div><div class="card"><div class="val">275</div><div class="lbl">Игроков</div></div><div class="card"><div class="val">20504</div><div class="lbl">Турнирных очков</div></div><div class="card"><div class="val">13</div><div class="lbl">Лиг</div></div></div>
@@ -7806,7 +7806,7 @@ async function saveWorkingHtml(){
     const meta=doc.querySelector('meta[name="publication-version"]');
     if(meta)meta.setAttribute('content',saveDate);
     const appVersion=doc.querySelector('meta[name="app-version"]');
-    if(appVersion)appVersion.setAttribute('content','43.21.33');
+    if(appVersion)appVersion.setAttribute('content','43.21.34');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='none';label.innerHTML='· Рабочая версия от <strong id="publicationVersionDate">'+saveDate+'</strong>';}
     let toolbar=doc.querySelector('.ysel');
@@ -7831,7 +7831,7 @@ async function saveWorkingHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-working-v43.21.31.html';
+    a.href=url;a.download='pikabu-lichess-working-v43.21.34.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Рабочая версия сохранена · обновлено профилей: '+assets.refreshed+' · профилей в базе: '+assets.profiles.length+' · значки и шрифт встроены');
     if(assets.notRefreshed.length)alert('Рабочая версия сохранена, но Lichess не вернул свежие данные для '+assets.notRefreshed.length+' игроков. Для них оставлены предыдущие профили. Повторите сохранение позже, чтобы проверить их ещё раз.');
@@ -7869,7 +7869,7 @@ async function saveUpdatedHtml(){
     doc.querySelectorAll('.add-tour-box,.tournament-control-section').forEach(el=>el.remove());
     const body=doc.querySelector('body');if(body)body.classList.add('publication-version');
     const meta=doc.querySelector('meta[name="publication-version"]');if(meta)meta.setAttribute('content',pubDate);
-    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.33');
+    const appVersion=doc.querySelector('meta[name="app-version"]');if(appVersion)appVersion.setAttribute('content','43.21.34');
     const label=doc.querySelector('#publicationVersionLabel');
     if(label){label.style.display='inline';label.innerHTML='· Версия от <strong id="publicationVersionDate">'+pubDate+'</strong>';}
     const dataScript=[...doc.querySelectorAll('script')].find(x=>x.textContent.includes('const EMBEDDED_DATA ='));
@@ -7886,7 +7886,7 @@ async function saveUpdatedHtml(){
     const finalHtml='<!DOCTYPE html>\n'+doc.outerHTML;
     const blob=new Blob([finalHtml],{type:'text/html;charset=utf-8'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');
-    a.href=url;a.download='pikabu-lichess-publication-v43.21.32.html';
+    a.href=url;a.download='pikabu-lichess-publication-v43.21.34.html';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     status('Публикационная версия сохранена · профилей: '+usernames.length+' · изображения flair и шрифт проверены · сетевых запросов нет');
   }catch(e){
@@ -10397,6 +10397,20 @@ body&gt;
   .player-stats-all-table th:nth-child(7),.player-stats-all-table td:nth-child(7){width:15% !important;}
   .player-stats-all-table th:nth-child(8),.player-stats-all-table td:nth-child(8){width:9% !important;}
   .player-stats-all-table th:nth-child(9),.player-stats-all-table td:nth-child(9){width:11% !important;}
+}
+
+/* v43.21.34: use the native year select on phones for reliable tap-to-open behavior. */
+@media (max-width:700px){
+  .ysel .home-year-select-host{display:block!important;width:100%;}
+  .ysel .home-year-select-host #yearSelect{
+    display:block!important;width:100%;min-width:0;max-width:100%;height:44px;
+    padding:8px 12px;font-size:14px;box-sizing:border-box;
+    background:#2a180d!important;color:#f1dfc2!important;
+    border:1px solid rgba(190,145,82,.42)!important;border-radius:7px!important;
+    color-scheme:dark;
+  }
+  .ysel .home-year-select-host .mobile-select-trigger,
+  .ysel .home-year-select-host .mobile-select-menu{display:none!important;}
 }
 </style>
 
