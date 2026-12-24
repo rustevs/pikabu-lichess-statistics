@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" class="lichess-wing-font-ready"><head>
 <meta content="24.12.2026" name="publication-version">
-<meta content="43.22.36" name="app-version">
+<meta content="43.22.37" name="app-version">
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <!-- Pikabu + Lichess favicon; versioned URLs help bypass the browser favicon cache -->
@@ -5510,7 +5510,7 @@ img.player-profile-country-flag{display:block;object-fit:fill;width:18px;height:
 
 
 
-<!-- v43.22.36: apply the complete final header cascade before first paint, including the photo background. -->
+<!-- v43.22.37: apply the complete final header cascade before first paint, including the photo background. -->
 <style id="v43-22-20-chess-background-header-only-fix">
 /* Keep the chess photograph as a header accent; the rest of the page uses the walnut theme. */
 html, body {
@@ -5582,7 +5582,7 @@ body::before {
   }
 }
 </style>
-<!-- v43.22.36: keep the header background guard before the photo styles. -->
+<!-- v43.22.37: keep the header background guard before the photo styles. -->
 <style id="v43-22-20-background-photo-header-only-final">
 /* v43.22.22: final background scope. Keep the chess photo in the header only. */
 html, body {
@@ -5734,7 +5734,7 @@ body::before {
 }
 </style>
 
-<!-- v43.22.36: restore the wide desktop photo composition, align its right edge with the content tables, and fade before that edge. -->
+<!-- v43.22.37: restore the wide desktop photo composition, align its right edge with the content tables, and fade before that edge. -->
 <style id="v43-22-36-desktop-header-original-piece-scale-fade">
 /* Desktop: use the previously approved panoramic image with smaller chess pieces.
    Keep its original viewport-scale composition; move it left without enlarging. */
@@ -5815,7 +5815,7 @@ body::before {
 <h1><span class="accent"><a class="header-club-title-link" href="https://lichess.org/team/Gm3XMvWV" target="_blank" rel="noopener noreferrer" title="Открыть официальный клуб Пикабу на Lichess">Официальный клуб Пикабу</a><span class="header-cookie" aria-hidden="true"> 🍪</span><a class="header-club-link" href="https://lichess.org/team/Gm3XMvWV" target="_blank" rel="noopener noreferrer" aria-label="Открыть официальный клуб Пикабу на Lichess">↗</a></span>
 </h1>
 <div class="sub">Командные турниры Bundesliga · Blitz + Rapid</div>
-<div class="note"><span class="app-version" id="appVersionLabel">Версия 43.22.36</span> <span id="liveStatus" aria-hidden="true"></span><!-- -->
+<div class="note"><span class="app-version" id="appVersionLabel">Версия 43.22.37</span> <span id="liveStatus" aria-hidden="true"></span><!-- -->
 <!-- -->
 <span id="publicationVersionLabel" style="display: inline; margin-left: 8px; white-space: nowrap;"> от 24.12.2026</span><!-- -->
 </div>
@@ -9744,7 +9744,7 @@ async function prepareEmbeddedPlayerAssets(snapshot,status){
 }
 
 async function saveWorkingHtml(){
-  const exportVersion=document.querySelector('meta[name=\"app-version\"]')?.content||'43.22.36';
+  const exportVersion=document.querySelector('meta[name=\"app-version\"]')?.content||'43.22.37';
   const b=document.getElementById('saveWorkingBtn');
   if(b)b.disabled=true;
   const status=(message)=>{try{liveStatus(message);}catch(_){}};
@@ -9884,7 +9884,7 @@ function validatePublicationSnapshot(snapshot,playerMeta,flairAssets,wingFontDat
 }
 
 async function saveUpdatedHtml(){
-  const exportVersion=document.querySelector('meta[name=\"app-version\"]')?.content||'43.22.36';
+  const exportVersion=document.querySelector('meta[name=\"app-version\"]')?.content||'43.22.37';
   const b=document.getElementById('saveBtn');
   if(b)b.disabled=true;
   const status=(message)=>{try{liveStatus(message);}catch(_){}};
@@ -12791,4 +12791,20 @@ html body .player-stats-modal .player-stats-overview-table tbody tr.row-selected
 
 
 
-</body></html>
+&lt;
+
+<style id="v43-22-37-mobile-year-field-shorter">
+/* Mobile home-page year selector: reduce only the control height. */
+@media (max-width: 700px) {
+  html body .ysel .home-year-select-host .mobile-select-trigger {
+    box-sizing: border-box !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 1 !important;
+  }
+}
+</style>
+/body&gt;</body></html>
